@@ -1,0 +1,729 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang - Peta Sekolah Kalimantan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --border: #e7e9ee;
+      --text: #15181f;
+      --text-soft: #6b7280;
+      --text-faint: #9aa1ad;
+      --accent: #4f6df5;
+      --accent-soft: #eef1ff;
+      --accent-strong: #3a55d9;
+      --shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 1px 10px rgba(20, 20, 30, 0.03);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --border: #272b34;
+      --text: #eef0f4;
+      --text-soft: #9aa1ad;
+      --text-faint: #6b7280;
+      --accent: #6f8bff;
+      --accent-soft: #1d2440;
+      --accent-strong: #8aa0ff;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .2s ease, color .2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .header-left h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+
+    .header-left p {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--text-soft);
+      transition: background .15s, color .15s;
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .header-badge {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-decoration: none;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: background .15s, color .15s, border-color .15s;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border-color: var(--accent);
+    }
+
+    /* ── Layout ── */
+    .main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    /* ── Stat grid ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 88px;
+      cursor: pointer;
+      transition: background .12s ease, border-color .12s ease, transform .08s ease;
+    }
+
+    .stat-card:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .stat-card:active {
+      background: var(--accent-soft);
+      border-color: var(--accent-strong);
+      transform: scale(0.97);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-faint);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent-strong);
+    }
+
+    .stat-val.sm {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ── Two-col ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+
+    /* ── Section block ── */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .two-col .section {
+      margin-bottom: 0;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.005em;
+    }
+
+    .pill {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sec-body {
+      padding: 20px;
+      flex: 1;
+    }
+
+    .sec-foot {
+      padding: 10px 20px;
+      font-size: 12px;
+      color: var(--text-faint);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Anggota ── */
+    .member-list {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+    }
+
+    .member {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      flex: 1;
+      text-align: center;
+      cursor: pointer;
+      transition: background .12s ease, border-color .12s ease, transform .08s ease;
+    }
+
+    .member:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .member:active {
+      background: var(--accent-soft);
+      border-color: var(--accent-strong);
+      transform: scale(0.97);
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .member-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .member-nim {
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+    /* ── Info rows ── */
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-row:first-child {
+      padding-top: 0;
+    }
+
+    .info-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      filter: saturate(0.001) brightness(0.55) sepia(1) hue-rotate(190deg) saturate(4);
+    }
+
+    .lbl {
+      font-size: 11px;
+      color: var(--text-faint);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 3px;
+    }
+
+    .val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ── Sumber data ── */
+    .source-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .source-item:first-child {
+      padding-top: 0;
+    }
+
+    .source-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .source-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-top: 1px;
+      filter: saturate(0.001) brightness(0.55) sepia(1) hue-rotate(190deg) saturate(4);
+    }
+
+    .source-name {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .source-desc {
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .link-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-strong);
+      text-decoration: none;
+      padding: 6px 12px;
+      background: var(--accent-soft);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      width: fit-content;
+      transition: background .15s, border-color .15s;
+    }
+
+    .source-link:hover {
+      border-color: var(--accent);
+    }
+
+    /* ── Teknologi ── */
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: background .12s ease, border-color .12s ease, transform .08s ease;
+    }
+
+    .tech-badge:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .tech-badge:active {
+      background: var(--accent-soft);
+      border-color: var(--accent-strong);
+      transform: scale(0.96);
+    }
+
+    .tech-icon {
+      font-size: 14px;
+      filter: saturate(0.001) brightness(0.55) sepia(1) hue-rotate(190deg) saturate(4);
+    }
+
+    @media (max-width: 760px) {
+      header { padding: 10px 16px; }
+      .header-left p { display: none; }
+      .header-badge { display: none; }
+      .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .member-list {
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 480px) {
+      .stat-val { font-size: 20px; }
+      .link-group { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="https://i.pinimg.com/1200x/6d/01/b9/6d01b96af6c4e6ccd2038c7de98b83eb.jpg"
+          alt="Logo Peta Sekolah Kalimantan" />
+        <div class="header-left">
+          <h1>Peta Sekolah Kalimantan</h1>
+          <p>Visualisasi jumlah SD, SMP, dan SMA (Negeri + Swasta) per provinsi</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-badge">5 Provinsi · Kalimantan</div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Ganti mode terang/gelap"
+          title="Ganti mode terang/gelap">🌙</button>
+        <a href="/" class="nav-link">Kembali ke Peta</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <!-- Stat cards -->
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Jenjang Data</div>
+        <div class="stat-val">3</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Provinsi</div>
+        <div class="stat-val">5</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Sumber Data</div>
+        <div class="stat-val">BPS</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Tahun Data</div>
+        <div class="stat-val sm">2025</div>
+      </div>
+    </div>
+
+    <!-- Anggota + Akademik -->
+    <div class="two-col">
+
+      <div class="section">
+        <div class="sec-head">
+          <span class="sec-title">Anggota Kelompok</span>
+          <span class="pill">2 anggota</span>
+        </div>
+        <div class="sec-body">
+          <div class="member-list">
+            <div class="member">
+              <div class="avatar">D</div>
+              <div>
+                <div class="member-name">Diah Ayu Puspasari</div>
+                <div class="member-nim">NIM · 0110223052</div>
+              </div>
+            </div>
+            <div class="member">
+              <div class="avatar">O</div>
+              <div>
+                <div class="member-name">Octaviani Nursalsabila</div>
+                <div class="member-nim">NIM · 0110223080</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head">
+          <span class="sec-title">Informasi Akademik</span>
+          <span class="pill">2025 / 2026</span>
+        </div>
+        <div class="sec-body">
+          <div class="info-row">
+            <div class="info-icon">📚</div>
+            <div>
+              <div class="lbl">Mata Kuliah</div>
+              <div class="val">Sistem Informasi Geografis</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🏛️</div>
+            <div>
+              <div class="lbl">Program Studi</div>
+              <div class="val">Teknik Informatika</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🎓</div>
+            <div>
+              <div class="lbl">Universitas</div>
+              <div class="val">STT Terpadu Nurul Fikri</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📅</div>
+            <div>
+              <div class="lbl">Tahun Akademik</div>
+              <div class="val">2025 / 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sumber Data -->
+    <div class="section">
+      <div class="sec-head">
+        <span class="sec-title">Sumber Data</span>
+        <span class="pill">2 referensi</span>
+      </div>
+      <div class="sec-body">
+
+        <div class="source-item">
+          <div class="source-icon">📊</div>
+          <div style="flex:1;min-width:0;">
+            <div class="source-name">Badan Pusat Statistik (BPS) RI</div>
+            <div class="source-desc">Data jumlah satuan pendidikan SD, SMP, dan SMA menurut provinsi, Tahun 2025.
+              Diakses melalui portal resmi BPS RI.</div>
+            <div class="link-group">
+              <a class="source-link"
+                href="https://www.bps.go.id/id/statistics-table/3/VWtKTmFFbDZaSFJWWVhOYU16WmhaRzlCYlM5Wlp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-pendidik--serta-peserta-didik-sekolah-dasar--sd--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2025"
+                target="_blank">↗ Data SD — BPS 2025</a>
+              <a class="source-link"
+                href="https://www.bps.go.id/id/statistics-table/3/ZHpkb1ZtcDNZV2RHTlUweVdFZ3JhVkl3Ym1ScVp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-pertama--smp--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2025"
+                target="_blank">↗ Data SMP — BPS 2025</a>
+              <a class="source-link"
+                href="https://www.bps.go.id/id/statistics-table/3/YTFsRmNubEhOWE5ZTUZsdWVHOHhMMFpPWm5VMFp6MDkjMyMwMDAw/jumlah-satuan-pendidikan--kepala-sekolah-dan-guru--serta-peserta-didik-sekolah-menengah-atas--sma--di-bawah-kementerian-pendidikan-dasar-dan-menengah-menurut-provinsi.html?year=2025"
+                target="_blank">↗ Data SMA — BPS 2025</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="source-item">
+          <div class="source-icon">🗺️</div>
+          <div style="flex:1;min-width:0;">
+            <div class="source-name">GeoJSON Batas Wilayah Indonesia</div>
+            <div class="source-desc">Data batas provinsi untuk rendering peta interaktif Kalimantan. Disediakan oleh
+              Yusuf Syaifudin via GitHub.</div>
+            <div class="link-group">
+              <a class="source-link" href="https://github.com/yusufsyaifudin/wilayah-indonesia/" target="_blank">↗
+                yusufsyaifudin/wilayah-indonesia</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="sec-foot">Data diakses dan digunakan untuk keperluan akademik · Proyek UAS 2025/2026</div>
+    </div>
+
+    <!-- Teknologi -->
+    <div class="section">
+      <div class="sec-head">
+        <span class="sec-title">Teknologi yang Digunakan</span>
+        <span class="pill">6 tools</span>
+      </div>
+      <div class="sec-body">
+        <div class="tech-grid">
+          <span class="tech-badge"><span class="tech-icon">🐍</span> Python</span>
+          <span class="tech-badge"><span class="tech-icon">🌿</span> Django</span>
+          <span class="tech-badge"><span class="tech-icon">🗺️</span> Leaflet.js</span>
+          <span class="tech-badge"><span class="tech-icon">📐</span> GeoJSON</span>
+          <span class="tech-badge"><span class="tech-icon">💻</span> HTML / CSS / JS</span>
+          <span class="tech-badge"><span class="tech-icon">🌍</span> OpenStreetMap</span>
+        </div>
+      </div>
+      <div class="sec-foot">Kelompok 3 · Proyek UAS · 2025/2026</div>
+    </div>
+
+  </div>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const saved = localStorage.getItem('theme');
+    let isDark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    function applyTheme(dark) {
+      body.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      toggle.textContent = dark ? '☀️' : '🌙';
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }
+    applyTheme(isDark);
+
+    toggle.addEventListener('click', () => {
+      isDark = !isDark;
+      applyTheme(isDark);
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'theme' && e.newValue) {
+        isDark = e.newValue === 'dark';
+        applyTheme(isDark);
+      }
+    });
+  </script>
+
+</body>
+
+</html>
